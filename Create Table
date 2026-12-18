@@ -1,2 +1,35 @@
-CREATE TABLE #ComicManga ( 
-  CmName VARCHAR(50), CmCharacter VARCHAR(50), CmRating VARCHAR(INT) )
+IF OBJECT_ID('tempdb..#ComicManga') IS NOT NULL DROP TABLE #ComicManga
+
+CREATE TABLE #ComicManga (
+	ComicID INT Primary Key, CmName VARCHAR(150) NOT NULL, 
+	CmCharacter VARCHAR(MAX), CmDescription VARCHAR(MAX),
+	CmGenre VARCHAR(50), CmCreateDate Date, CmRating Decimal (8,2) )
+
+INSERT INTO #ComicManga (
+	ComicID, CmName, CmCharacter, CmDescription, CmGenre, CmCreateDate, CmRating)
+VALUES
+( 1, 
+'Batman: White Knight','Batman (Bruce Wayne), Jack Napier (the Joker), Harley Quinn',
+'Cured of his madness, the Joker becomes Jack Napier and vows to save Gotham from its supposed true villain: a reckless Batman. The alternate-Gotham tale asks which of the two is really the hero and which the villain.', 
+'Gritty and political','10/4/2017',8.60),
+( 2, 'Swamp Thing','Swamp Thing (Alec Holland), Matthew Cable, Anton Arcane',
+'Scientist Alec Holland is caught in a lab explosion in the Louisiana swamp and returns as a muck-covered plant creature. Len Wein and Bernie Wrightsons gothic horror series pits him against the sinister Anton Arcane and his grotesque Un-Men.',
+'Horror and Superhero','11/1/1972',8.36),
+( 3, 'Haikyu!!','Shoyo Hinata, Tobio Kageyama',
+'Short but fiercely determined Shoyo Hinata joins Karasuno Highs volleyball club, where he is paired with his former rival, prodigy setter Tobio Kageyama. Together they chase the national championship in Haruichi Furudates fast, funny sports manga.',
+'Sports/Comedy','2/20/2012',8.85),
+( 4, 'Fullmetal Alchemist', 'Edward Elric, Alphonse Elric',
+'After a failed attempt to resurrect their mother with alchemy, brothers Edward and Alphonse Elric pay a heavy price in body parts and search for the Philosophers Stone to restore themselves. Hiromu Arakawas fantasy blends action and drama.',
+'Action/Adventure/Dark fantasy','7/12/2001',9.05),
+( 5, 'Samurai 8: The Tale of Hachimaru', 'Hachimaru, Daruma, Hayataro',
+'Hachimaru, a boy with a crippling illness, dreams of being a samurai. In a sci-fi world mixing samurai tradition with advanced technology, he meets the cyborg samurai Daruma. Written by Naruto creator Masashi Kishimoto, art by Akira Okubo.',
+'Sci-fi/Adventure/Samurai','5/13/2019',5.71),
+( 6, 'Flashpoint', 'Barry Allen (The Flash), Eobard Thawne (Reverse-Flash), Thomas Wayne (Batman)',
+'Barry Allen wakes in an altered timeline where Thomas Wayne is Batman and Aquaman and Wonder Woman wage war. He must discover who rewrote history and fix it, in the Geoff Johns and Andy Kubert event series that led directly into DCs New 52 relaunch.',
+'Superhero/Science fiction','5/11/2011',8.46),
+ (7, 'Green Lantern: War of the Green Lanterns','Hal Jordan, Guy Gardner, John Stewart, Kyle Rayner, Kilowog, Krona',
+ 'The villain Krona seizes control of every Green Lantern ring, turning Lantern against Lantern across the Corps. Hal Jordan, Guy Gardner, John Stewart, Kyle Rayner and Kilowog must stop him in this 2011 cosmic crossover from Geoff Johns and others.',
+ 'Superhero/Space Opera','3/1/2011',8.04)
+
+SELECT	*
+FROM	#ComicManga
