@@ -1,0 +1,2 @@
+CREATE TABLE #ComicManga ( 
+  CmName VARCHAR(50), CmCharacter VARCHAR(50), CmRating VARCHAR(INT) )
